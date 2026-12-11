@@ -37,7 +37,7 @@ Loopin needs **Android 8.0 or later**.
 
 - Through the phone speaker, the click, drums and song bleed into your recording (the other tracks go quiet while you record). **Wired headphones** work best. Bluetooth headphones have too much delay to monitor yourself live.
 - Measure the latency once for each input and output (Settings › Audio & latency). It is saved and applied on its own.
-- It works while the app is open and the screen is on.
+- What's playing keeps playing if you leave the app or turn the screen off, with a notification to stop it. Meanwhile Android shows that the microphone is in use.
 - Tracks up to 60 s. Songs up to 10 min, in mono.
 
 ## Privacy

@@ -599,5 +599,9 @@
   "tapRepeat": "Repetir",
   "tapStop": "Parar",
   "tapWhat": "¿Qué se mide exactamente?",
-  "tapHelp": "Se mide lo que tarda tu golpe en llegar respecto al clic que oyes: la latencia del móvil más tu forma de tocar. Por eso, con esta medida, lo que grabes cae justo en el tiempo."
+  "tapHelp": "Se mide lo que tarda tu golpe en llegar respecto al clic que oyes: la latencia del móvil más tu forma de tocar. Por eso, con esta medida, lo que grabes cae justo en el tiempo.",
+  "backgroundPlaying": "Sonando · {session}",
+  "backgroundPlayingNoName": "Sonando",
+  "backgroundStop": "Parar",
+  "backgroundChannel": "Lo que suena con la app fuera"
 }

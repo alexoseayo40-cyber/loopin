@@ -58,6 +58,7 @@ export 'songs.dart' show Song, ImportError, ImportException;
 export '../storage/sessions.dart' show Session, SessionTrack, SessionLibrary;
 
 part 'audio_control.dart';
+part 'background_control.dart';
 part 'export_control.dart';
 part 'live_control.dart';
 part 'mode_control.dart';
@@ -91,6 +92,7 @@ class EngineController extends ChangeNotifier {
     _backing = SongBacking(engine: _engine, prefs: _prefs, library: songs ?? SongLibrary());
     _prefsLoaded = _loadPrefs();
     unawaited(_loadVersion());
+    _initBackground();
   }
 
   final LoopinEngine _engine;
@@ -98,6 +100,7 @@ class EngineController extends ChangeNotifier {
   /// Las sesiones guardadas (ver session_control.dart).
   final SessionLibrary _library;
   final _SessionState _sessions = _SessionState();
+  final _BackgroundState _bg = _BackgroundState();
 
   /// Carpeta de lo exportado sin Android (los tests).
   final String? exportDirForTests;
@@ -246,6 +249,7 @@ class EngineController extends ChangeNotifier {
       notifyListeners();
       return;
     }
+    await _askNotificationsOnce();
     if (deviceInfo.isEmpty) {
       try {
         final info = await _channel.invokeMapMethod<String, Object?>('audioInfo');
@@ -281,6 +285,7 @@ class EngineController extends ChangeNotifier {
     _poll?.cancel();
     _poll = null;
     status = _engine.status();
+    _backgroundTick(); // ya no suena nada: Android no tiene que seguir
     notifyListeners();
   }
 
@@ -356,6 +361,7 @@ class EngineController extends ChangeNotifier {
       }
       _sessionTick();
     }
+    _backgroundTick();
     // Si se desconecta algo (auriculares, interfaz USB), se reabre solo.
     if (_wantRunning && !status.running && !_restarting) {
       _restarting = true;
@@ -376,10 +382,12 @@ class EngineController extends ChangeNotifier {
   }
 
   void _onHide() {
+    _bg.hidden = true;
     // Lo que no esté guardado, ya (por si Android cierra la app)
     _saveOnHide();
-    // La versión 1 solo suena en primer plano
-    if (_wantRunning) {
+    // Si suena algo, sigue sonando (Android arranca PlaybackService); si no,
+    // el audio se apaga y vuelve al volver a la app
+    if (_wantRunning && !_soundsInBackground) {
       stopAudio();
       _resumeOnShow = true;
     }
@@ -387,6 +395,7 @@ class EngineController extends ChangeNotifier {
 
   bool _resumeOnShow = false;
   void _onShow() {
+    _bg.hidden = false;
     if (_resumeOnShow) {
       _resumeOnShow = false;
       startAudio();

@@ -586,6 +586,17 @@ class Strings {
   String get sessionBusy => _t('sessionBusy');
   String get sessionOpenFailed => _t('sessionOpenFailed');
 
+  // ---------------------------------------------------------------- segundo plano
+
+  /// La notificación con la app fuera: «Sonando · Sesión 13 nov · 18:50»
+  String backgroundPlaying(String session) => session.isEmpty
+      ? _t('backgroundPlayingNoName')
+      : _t('backgroundPlaying', {'session': session});
+  String get backgroundStop => _t('backgroundStop');
+
+  /// El nombre del canal de notificaciones (Ajustes de Android › Notificaciones)
+  String get backgroundChannel => _t('backgroundChannel');
+
   // ---------------------------------------------------------------- exportar
 
   String get exportButton => _t('exportButton');

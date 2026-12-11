@@ -44,6 +44,7 @@ class Prefs {
   static const trackFx = 'trackFx';
   static const tutorialDone = 'tutorialDone';
   static const language = 'language';
+  static const notificationsAsked = 'notificationsAsked';
 
   Future<String?> get(String key) async {
     try {

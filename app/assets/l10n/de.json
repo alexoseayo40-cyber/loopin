@@ -599,5 +599,9 @@
   "tapRepeat": "Wiederholen",
   "tapStop": "Stoppen",
   "tapWhat": "Was wird genau gemessen?",
-  "tapHelp": "Gemessen wird, wie lange dein Anschlag im Vergleich zum gehörten Klick braucht: die Latenz des Handys plus deine Art zu spielen. Deshalb liegt mit dieser Messung alles, was du aufnimmst, genau auf dem Schlag."
+  "tapHelp": "Gemessen wird, wie lange dein Anschlag im Vergleich zum gehörten Klick braucht: die Latenz des Handys plus deine Art zu spielen. Deshalb liegt mit dieser Messung alles, was du aufnimmst, genau auf dem Schlag.",
+  "backgroundPlaying": "Wiedergabe · {session}",
+  "backgroundPlayingNoName": "Wiedergabe",
+  "backgroundStop": "Stoppen",
+  "backgroundChannel": "Was bei geschlossener App spielt"
 }

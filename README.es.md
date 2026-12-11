@@ -37,7 +37,7 @@ Loopin necesita **Android 8.0 o superior**.
 
 - Con el altavoz del móvil, el clic, la batería y la canción se cuelan en lo que grabas (las otras pistas se callan mientras grabas). Con **cascos de cable** suena mejor. Los auriculares Bluetooth tienen demasiado retardo para escucharte en directo.
 - Mide la latencia una vez por cada entrada y salida (Ajustes › Audio y latencia): se guarda y se aplica sola.
-- Funciona con la app abierta y la pantalla encendida.
+- Lo que suena sigue sonando si sales de la app o apagas la pantalla, con una notificación para pararlo. Mientras tanto Android enseña que el micrófono está en uso.
 - Pistas de hasta 60 s. Canciones de hasta 10 min, en mono.
 
 ## Privacidad

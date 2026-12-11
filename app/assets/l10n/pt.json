@@ -599,5 +599,9 @@
   "tapRepeat": "Repetir",
   "tapStop": "Parar",
   "tapWhat": "O que é medido exatamente?",
-  "tapHelp": "É medido quanto sua batida demora para chegar em relação ao clique que você ouve: a latência do celular mais o seu jeito de tocar. Por isso, com esta medida, o que você grava cai certinho no tempo."
+  "tapHelp": "É medido quanto sua batida demora para chegar em relação ao clique que você ouve: a latência do celular mais o seu jeito de tocar. Por isso, com esta medida, o que você grava cai certinho no tempo.",
+  "backgroundPlaying": "Tocando · {session}",
+  "backgroundPlayingNoName": "Tocando",
+  "backgroundStop": "Parar",
+  "backgroundChannel": "O que toca com o app fechado"
 }

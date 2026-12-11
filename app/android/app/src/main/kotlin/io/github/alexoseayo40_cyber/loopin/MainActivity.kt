@@ -33,9 +33,20 @@ class MainActivity : FlutterActivity() {
     private var capturedKeys: Set<Int> = emptySet()
     private var learningKeys = false
 
+    // Seguir sonando al salir (ver PlaybackService). Dart dice si suena algo y
+    // los textos de la notificación; al salir de la app (onPause, todavía a la
+    // vista, que es cuando Android deja arrancar el servicio) se arranca.
+    private var backgroundChannel: MethodChannel? = null
+    private var backgroundWanted = false
+    private var backgroundText = ""
+    private var backgroundStop = "Stop"
+    private var backgroundChannelName = "Loopin"
+    private var backgroundServiceOn = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // La versión 1 solo funciona en primer plano: mantenemos la pantalla encendida
+        // Con la app a la vista, la pantalla no se apaga (fuera de la app, lo que
+        // suena sigue con PlaybackService)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         // Los botones de volumen controlan el volumen de la música
         volumeControlStream = AudioManager.STREAM_MUSIC
@@ -55,10 +66,39 @@ class MainActivity : FlutterActivity() {
                 }
             }
         }
+        backgroundChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger, "loopin/background"
+        ).also {
+            it.setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "set" -> {
+                        backgroundWanted = call.argument<Boolean>("on") ?: false
+                        backgroundText = call.argument<String>("text") ?: ""
+                        backgroundStop = call.argument<String>("stop") ?: "Stop"
+                        backgroundChannelName = call.argument<String>("channel") ?: "Loopin"
+                        if (backgroundServiceOn) {
+                            if (backgroundWanted) startBackground() else stopBackground()
+                        }
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+        }
+        // «Parar» en la notificación: lo para Dart (y luego cierra el servicio)
+        PlaybackService.onStop = {
+            runOnUiThread { backgroundChannel?.invokeMethod("stop", null) }
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "loopin/permissions")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "requestMicrophone" -> requestMicrophone(result)
+                    // Android 13 o superior: para ver la notificación de lo que
+                    // suena con la app fuera (sin él, suena igual pero no se ve)
+                    "requestNotifications" -> {
+                        requestNotifications()
+                        result.success(null)
+                    }
                     "audioInfo" -> result.success(audioInfo())
                     // La versión de la app («1.0.0» y 1), para «Acerca de» y el informe
                     "appVersion" -> result.success(appVersion())
@@ -94,6 +134,56 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun prefs() = getSharedPreferences("loopin", MODE_PRIVATE)
+
+    // ---------- Seguir sonando en segundo plano ----------
+
+    override fun onPause() {
+        super.onPause()
+        if (backgroundWanted) startBackground()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        stopBackground()
+    }
+
+    private fun startBackground() {
+        backgroundServiceOn = PlaybackService.start(
+            this, backgroundText, backgroundStop, backgroundChannelName
+        )
+    }
+
+    private fun stopBackground() {
+        if (!backgroundServiceOn) return
+        backgroundServiceOn = false
+        PlaybackService.stop(this)
+    }
+
+    // Atrás en la pantalla principal con algo sonando: la app pasa a segundo
+    // plano en vez de cerrarse (cerrada, nada podría parar el audio)
+    override fun popSystemNavigator(): Boolean {
+        if (backgroundWanted) {
+            moveTaskToBack(true)
+            return true
+        }
+        return false
+    }
+
+    override fun onDestroy() {
+        if (isFinishing) {
+            stopBackground()
+            PlaybackService.onStop = null
+        }
+        super.onDestroy()
+    }
+
+    private fun requestNotifications() {
+        if (Build.VERSION.SDK_INT < 33) return
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+        ) return
+        requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), NOTIFY_REQUEST)
+    }
 
     // Las canciones importadas se copian aquí (dentro de la app: no hace falta
     // ningún permiso y siguen aunque se borre el original)
@@ -389,6 +479,7 @@ class MainActivity : FlutterActivity() {
         private const val MIC_REQUEST = 4201
         private const val PICK_AUDIO = 4202
         private const val SAVE_TREE = 4203
+        private const val NOTIFY_REQUEST = 4204
 
         // Un archivo de audio más grande no cabe (10 min de WAV de 24 bits a
         // 96 kHz en estéreo son unos 350 MB)

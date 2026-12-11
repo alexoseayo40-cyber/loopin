@@ -1,6 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Grabar la guitarra -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Seguir sonando con la app en segundo plano (PlaybackService), con una
+         notificación que dice qué suena y lleva «Parar» -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Baja latencia: Android lo usa para elegir la ruta de audio rápida -->
     <uses-feature android:name="android.hardware.audio.low_latency" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
@@ -33,6 +39,11 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- Lo que suena sigue con la app fuera (ver PlaybackService.kt) -->
+        <service
+            android:name=".PlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback|microphone" />
         <!-- Etapa 6: los WAV exportados, para compartirlos (solo lectura) -->
         <provider
             android:name=".ExportProvider"

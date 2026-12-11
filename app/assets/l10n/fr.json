@@ -599,5 +599,9 @@
   "tapRepeat": "Recommencer",
   "tapStop": "Arrêter",
   "tapWhat": "Que mesure-t-on exactement\u00a0?",
-  "tapHelp": "On mesure le temps que met votre coup à arriver par rapport au clic que vous entendez\u00a0: la latence du téléphone plus votre façon de jouer. C’est pour ça qu’avec cette mesure, ce que vous enregistrez tombe pile sur le temps."
+  "tapHelp": "On mesure le temps que met votre coup à arriver par rapport au clic que vous entendez\u00a0: la latence du téléphone plus votre façon de jouer. C’est pour ça qu’avec cette mesure, ce que vous enregistrez tombe pile sur le temps.",
+  "backgroundPlaying": "Lecture · {session}",
+  "backgroundPlayingNoName": "Lecture",
+  "backgroundStop": "Arrêter",
+  "backgroundChannel": "Ce qui joue avec l’appli fermée"
 }

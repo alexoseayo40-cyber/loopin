@@ -599,5 +599,9 @@
   "tapRepeat": "Ripeti",
   "tapStop": "Ferma",
   "tapWhat": "Cosa si misura esattamente?",
-  "tapHelp": "Si misura quanto ci mette il tuo colpo ad arrivare rispetto al clic che senti: la latenza del telefono più il tuo modo di suonare. Per questo, con questa misura, quello che registri cade proprio a tempo."
+  "tapHelp": "Si misura quanto ci mette il tuo colpo ad arrivare rispetto al clic che senti: la latenza del telefono più il tuo modo di suonare. Per questo, con questa misura, quello che registri cade proprio a tempo.",
+  "backgroundPlaying": "In riproduzione · {session}",
+  "backgroundPlayingNoName": "In riproduzione",
+  "backgroundStop": "Ferma",
+  "backgroundChannel": "Quello che suona con l’app chiusa"
 }

@@ -599,5 +599,9 @@
   "tapRepeat": "Repeat",
   "tapStop": "Stop",
   "tapWhat": "What exactly is measured?",
-  "tapHelp": "It measures how long your hit takes to arrive compared with the click you hear: the phone's latency plus the way you play. That's why, with this measurement, what you record lands right on the beat."
+  "tapHelp": "It measures how long your hit takes to arrive compared with the click you hear: the phone's latency plus the way you play. That's why, with this measurement, what you record lands right on the beat.",
+  "backgroundPlaying": "Playing · {session}",
+  "backgroundPlayingNoName": "Playing",
+  "backgroundStop": "Stop",
+  "backgroundChannel": "What plays with the app closed"
 }
